@@ -40,6 +40,31 @@
           </router-link>
         </li>
 
+        <li class="nav-item">
+          <button
+            class="nav-link d-flex align-items-center justify-content-center py-2 px-3"
+            style="border: none; background: transparent; cursor: pointer;"
+            :style="{ color: VUE_APP_NAVBAR_TEXT_CSS_COLOR }"
+            @click="emit('search-click')"
+            title="Search"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </li>
+
         <li :class="`mx-5 nav-item dropleft`">
           <a
             id="navbarDropdownMenuLink"
@@ -87,6 +112,10 @@ defineProps({
     default: () => ({})
   }
 });
+
+const emit = defineEmits<{
+  (e: 'search-click'): void
+}>()
 
 const showDropdown = ref(false)
 
