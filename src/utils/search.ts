@@ -1,4 +1,4 @@
-import Fuse, { type FuseResult, type FuseOptions } from 'fuse.js'
+import Fuse, { type FuseResult, type IFuseOptions } from 'fuse.js'
 import { type PostIndex } from '../types/PostIndex'
 
 export interface HighlightedPart {
@@ -18,7 +18,7 @@ export interface ProcessedSearchResult {
 }
 
 const createFuse = (posts: PostIndex[]): Fuse<PostIndex> => {
-  const options: FuseOptions<PostIndex> = {
+  const options: IFuseOptions<PostIndex> = {
     includeMatches: true,
     includeScore: true,
     threshold: 0.4,

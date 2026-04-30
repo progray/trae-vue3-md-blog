@@ -301,21 +301,25 @@ onUnmounted(() => {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding-top: 10vh;
+  padding: 16px;
   background-color: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  overflow-y: auto;
 }
 
 .search-modal {
   width: 100%;
   max-width: 600px;
-  margin: 0 16px;
+  margin: auto 16px;
   background-color: white;
   border-radius: 12px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   overflow: hidden;
   animation: modal-enter 0.2s ease-out;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
 }
 
 .search-modal.dark-mode {
@@ -405,7 +409,9 @@ onUnmounted(() => {
 }
 
 .search-results {
-  max-height: 400px;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - 200px);
   overflow-y: auto;
 }
 
