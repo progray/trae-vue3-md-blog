@@ -13,15 +13,16 @@ import "prismjs/components/prism-typescript"
 
 import '@kangc/v-md-editor/lib/style/base-editor.css'
 import '@kangc/v-md-editor/lib/theme/style/vuepress.css'
+import './styles/custom-markdown.scss'
 
 VueMarkdownEditor.lang.use('en-US', enUS);
 VueMarkdownEditor.xss.extend({
-  // extend white list
   whiteList: {
     source: [],
     iframe: ['width', 'height', 'src', 'frameborder', 'allow', 'allowfullscreen'],
   },
 });
+
 VueMarkdownEditor.use(vuepressTheme, {
   Prism,
 });
