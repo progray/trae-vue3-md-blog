@@ -288,6 +288,20 @@ It converts "HTML", but keep intact partial entries like "xxxHTMLyyy" and so on.
 
 ### [Custom containers](https://github.com/markdown-it/markdown-it-container)
 
-::: warning
+::: info 这是信息提示
+这是一个信息提示框，用于显示一般性的提示信息。
+支持 `行内代码` 和**粗体**样式。
+:::
+
+::: tip 这是提示建议
+这是一个提示建议框，用于显示最佳实践和建议。
+:::
+
+::: warning 这是警告提示
+这是一个警告提示框，用于显示需要注意的内容。
 *here be dragons*
+:::
+
+::: danger 这是危险提示
+这是一个危险提示框，用于显示错误或危险信息。
 :::
