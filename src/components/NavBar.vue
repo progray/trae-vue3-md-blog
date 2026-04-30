@@ -26,13 +26,13 @@
       id="navbarNavDropdown"
       class="navbar-collapse"
     >
-      <ul class="navbar-nav ml-auto"
+      <ul class="navbar-nav ml-auto nav-items-container"
         @focusout="focusOut"
         tabindex="1">
 
-        <li v-if="router.currentRoute.value.path !== '/editor'" class="nav-item">
+        <li v-if="router.currentRoute.value.path !== '/editor'" class="nav-item editor-link-item">
           <router-link
-            class="nav-link border rounded py-2 px-3"
+            class="nav-link border rounded py-2 px-3 editor-link"
             :to="'/editor'"
             :style="`color: ${VUE_APP_NAVBAR_TEXT_CSS_COLOR};`"
           >
@@ -40,7 +40,31 @@
           </router-link>
         </li>
 
-        <li :class="`mx-5 nav-item dropleft`">
+        <li class="nav-item search-btn-item">
+          <button
+            class="nav-link d-flex align-items-center justify-content-center py-2 px-3 search-btn"
+            :style="{ color: VUE_APP_NAVBAR_TEXT_CSS_COLOR }"
+            @click="emit('search-click')"
+            title="Search"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+        </li>
+
+        <li :class="`mx-5 nav-item dropleft sections-item`">
           <a
             id="navbarDropdownMenuLink"
             :style="`color: ${VUE_APP_NAVBAR_TEXT_CSS_COLOR};`"
@@ -88,6 +112,10 @@ defineProps({
   }
 });
 
+const emit = defineEmits<{
+  (e: 'search-click'): void
+}>()
+
 const showDropdown = ref(false)
 
 const focusOut = ({ relatedTarget }: any) => {
@@ -96,3 +124,39 @@ const focusOut = ({ relatedTarget }: any) => {
   }
 }
 </script>
+
+<style scoped>
+.nav-items-container {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+.editor-link-item {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.editor-link {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+  display: inline-block;
+}
+
+.search-btn-item {
+  flex-shrink: 0;
+}
+
+.search-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+}
+
+.sections-item {
+  flex-shrink: 0;
+}
+</style>
