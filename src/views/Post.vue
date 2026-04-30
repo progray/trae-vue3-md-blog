@@ -9,7 +9,7 @@
         <aside class="toc-column d-none d-lg-block">
           <ArticleToc 
             ref="tocRef"
-            contentSelector=".markdown-body"
+            :contentSelector="contentSelector"
           />
         </aside>
         
@@ -23,6 +23,7 @@
           
           <div class="article-content">
             <v-md-editor 
+              ref="editorRef"
               mode="preview" 
               v-model="markDownSource" 
               :style="`background-color: ${VUE_APP_MAIN_BG_CSS_COLOR}; color: ${VUE_APP_MAIN_TEXT_CSS_COLOR};`"
@@ -48,7 +49,10 @@
       </div>
     </div>
     
-    <ImageLightbox contentSelector=".markdown-body" />
+    <ImageLightbox 
+      :contentSelector="contentSelector"
+      :watchContent="true"
+    />
     
     <MobileTocDrawer 
       :headings="mobileHeadings"
@@ -92,8 +96,11 @@ const currentPost = computed(() => postsIndex.find(({ id }) => id === props.id))
 const { url = '' } = currentPost.value || {}
 const markDownSource = ref('')
 const tocRef = ref<InstanceType<typeof ArticleToc> | null>(null)
+const editorRef = ref<any>(null)
 const mobileHeadings = ref<any[]>([])
 const mobileActiveIndex = ref(0)
+
+const contentSelector = '.v-md-editor-preview'
 
 const loadPost = async () => {
   if (url) {
@@ -183,18 +190,18 @@ const navigateBack = () => {
 
 let scrollListener: (() => void) | null = null
 
+const initAfterRender = () => {
+  setTimeout(() => {
+    if (tocRef.value) {
+      tocRef.value.extractHeadings()
+      updateMobileHeadings()
+      updateActiveIndex()
+    }
+  }, 300)
+}
+
 onMounted(() => {
-  const initToc = () => {
-    setTimeout(() => {
-      if (tocRef.value) {
-        tocRef.value.extractHeadings()
-        updateMobileHeadings()
-        updateActiveIndex()
-      }
-    }, 500)
-  }
-  
-  initToc()
+  initAfterRender()
   
   scrollListener = () => {
     updateActiveIndex()
@@ -209,6 +216,15 @@ watch(
     updateMobileHeadings()
   },
   { deep: true }
+)
+
+watch(
+  () => markDownSource.value,
+  () => {
+    nextTick(() => {
+      initAfterRender()
+    })
+  }
 )
 </script>
 
