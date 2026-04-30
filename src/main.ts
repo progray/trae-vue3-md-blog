@@ -11,19 +11,43 @@ import enUS from '@kangc/v-md-editor/lib/lang/en-US'
 import Prism from 'prismjs'
 import "prismjs/components/prism-typescript"
 
+import markdownItContainer from 'markdown-it-container'
+
 import '@kangc/v-md-editor/lib/style/base-editor.css'
 import '@kangc/v-md-editor/lib/theme/style/vuepress.css'
+import './styles/custom-markdown.scss'
 
 VueMarkdownEditor.lang.use('en-US', enUS);
 VueMarkdownEditor.xss.extend({
-  // extend white list
   whiteList: {
     source: [],
     iframe: ['width', 'height', 'src', 'frameborder', 'allow', 'allowfullscreen'],
   },
 });
+
+const containerTypes = ['info', 'tip', 'warning', 'danger']
+
 VueMarkdownEditor.use(vuepressTheme, {
   Prism,
+  extend(md: any) {
+    containerTypes.forEach(type => {
+      md.use(markdownItContainer, type, {
+        validate: function(params: string) {
+          return params.trim().match(new RegExp(`^${type}\\s*(.*)$`))
+        },
+        render: function(tokens: any[], idx: number) {
+          const m = tokens[idx].info.trim().match(new RegExp(`^${type}\\s*(.*)$`))
+          
+          if (tokens[idx].nesting === 1) {
+            const title = m && m[1] ? m[1].trim() : type.toUpperCase()
+            return `<div class="custom-container ${type}"><p class="custom-container-title">${title}</p>\n`
+          } else {
+            return '</div>\n'
+          }
+        }
+      })
+    })
+  }
 });
 
 const dataPath = 'blog_store/posts_index.json'
