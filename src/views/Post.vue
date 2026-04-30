@@ -86,14 +86,9 @@ const props = defineProps({
   }
 })
 
-onBeforeRouteUpdate(() => {
-  location.reload()
-})
-
 const postsIndex: PostIndex[] = inject<PostIndex[]>('postsIndex', [])
 const currentPost = computed(() => postsIndex.find(({ id }) => id === props.id))
 
-const { url = '' } = currentPost.value || {}
 const markDownSource = ref('')
 const tocRef = ref<InstanceType<typeof ArticleToc> | null>(null)
 const editorRef = ref<any>(null)
@@ -103,6 +98,7 @@ const mobileActiveIndex = ref(0)
 const contentSelector = '.v-md-editor-preview'
 
 const loadPost = async () => {
+  const url = currentPost.value?.url
   if (url) {
     const { data } = await axios.get(url)
     markDownSource.value = data
@@ -209,6 +205,14 @@ onMounted(() => {
   
   window.addEventListener('scroll', scrollListener, { passive: true })
 })
+
+watch(
+  () => props.id,
+  async () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    await loadPost()
+  }
+)
 
 watch(
   () => tocRef.value?.headings,
